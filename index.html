@@ -145,6 +145,15 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
 .rol-medico nav.principal a[data-vista="publico"],.rol-publico nav.principal a[data-vista="medicos"],
 .rol-medico a.puerta[href="#publico"],.rol-publico a.puerta[href="#medicos"],.sin-rol #cambiar-rol,.rol-medico nav.principal a[data-vista="inicio"],.rol-publico nav.principal a[data-vista="inicio"]{display:none}
 #cambiar-rol{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.pestanas{position:sticky;top:0;z-index:5;background:var(--fondo,#F8FAFD);margin:20px -20px 8px;padding:8px 20px;border-bottom:1px solid var(--linea)}
+.pestanas .indice{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:6px}
+.pestanas .indice a{white-space:nowrap;border-radius:10px;font-size:15px;padding:9px 13px;min-height:44px;display:inline-flex;align-items:center}
+.pestanas .indice a[aria-current="true"]{background:var(--petroleo);border-color:var(--petroleo);color:#fff;font-weight:600}
+.con-pestanas .panel{display:none}.con-pestanas .panel.abierto{display:block}
+.panel h2{scroll-margin-top:76px;margin-top:22px}
+.siguiente{margin-top:30px;padding-top:16px;border-top:1px solid var(--linea)}
+.siguiente a{font-family:"Montserrat","Poppins",sans-serif;font-weight:600;text-decoration:none}
+@media print{.pestanas{display:none}.con-pestanas .panel{display:block}}
 </style>
 </head>
 <body class="no-js">
@@ -191,16 +200,16 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
   <h1 id="t-medicos">GLP-1 y NAION: guía para quien formula</h1>
   <p class="entrada">Varios estudios encuentran una asociación entre estos medicamentos y la neuropatía óptica isquémica anterior no arterítica (NAION). El evento es raro y no está demostrado que el medicamento lo cause. No se requiere valoración por oftalmología antes de formular.</p>
 
-  <ul class="indice" aria-label="Contenido de esta página">
-    <li><a href="#m-conducta">Conducta práctica</a></li>
-    <li><a href="#m-alcance">Alcance de la advertencia</a></li>
-    <li><a href="#m-cifras">Las cifras y su denominador</a></li>
-    <li><a href="#m-causalidad">Solidez de la evidencia</a></li>
-    <li><a href="#m-posturas">Posturas de cada organismo</a></li>
-    <li><a href="#m-contexto">Beneficios y riesgos</a></li>
-    <li><a href="#m-referencias">Referencias</a></li>
-  </ul>
+    <nav class="pestanas" aria-label="Secciones de esta página"><ul class="indice">
+    <li><a href="#m-conducta" data-panel="m-conducta">Conducta</a></li>
+    <li><a href="#m-alcance" data-panel="m-alcance">Qué dijo cada organismo</a></li>
+    <li><a href="#m-cifras" data-panel="m-cifras">Cifras y denominador</a></li>
+    <li><a href="#m-causalidad" data-panel="m-causalidad">Evidencia</a></li>
+    <li><a href="#m-contexto" data-panel="m-contexto">Beneficios y riesgos</a></li>
+    <li><a href="#m-referencias" data-panel="m-referencias">Referencias</a></li>
+  </ul></nav>
 
+  <div class="panel" data-panel="m-conducta">
   <h2 id="m-conducta">Conducta práctica</h2>
   <div class="clave"><p><strong>No se exige valoración por oftalmología antes de formular.</strong> Ni la FDA ni la EMA la piden, y la Academia Americana de Oftalmología y la sociedad de neurooftalmología (AAO y NANOS) no la recomiendan porque no hay evidencia que la respalde (referencias 1, 2 y 5).</p></div>
 
@@ -221,13 +230,36 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
   <p><strong>Cómo reportar un caso.</strong> Los profesionales reportan en VigiFlow y los pacientes en el formulario en línea eReporting, ambos del Programa Nacional de Farmacovigilancia: <a href="https://www.invima.gov.co/productos-vigilados/medicamentos-y-productos-biologicos/servicios-en-linea-farmacovigilancia">servicios en línea de farmacovigilancia de INVIMA</a>.</p>
   <p><strong>Con quién conversar más.</strong> Los factores de riesgo conocidos de NAION son el disco óptico pequeño (“disco en riesgo”), las drusas del nervio óptico, la hipertensión arterial, la diabetes, la apnea del sueño y el uso de inhibidores de la fosfodiesterasa 5. Quien ya tuvo NAION en un ojo debe saber que la seguridad de estos medicamentos en su caso se desconoce y que cerca de una cuarta parte puede presentar el evento en el otro ojo (referencias 4 y 5). Ninguno de estos factores exige por sí solo un examen antes de formular.</p>
   <p><strong>Un riesgo ocular distinto: la retinopatía.</strong> En SUSTAIN-6 las complicaciones de retinopatía diabética fueron más frecuentes con semaglutida que con placebo (HR 1,76; IC 95 % 1,11 a 2,78) (referencia 21). No es NAION y no cambia con esta advertencia: el tamizaje habitual de retina en diabetes sigue igual.</p>
+  <p class="siguiente no-imprimir"><a href="#m-alcance">Siguiente: Qué dijo cada organismo</a></p>
+  </div>
 
-  <h2 id="m-alcance">Alcance de la advertencia</h2>
+  <div class="panel" data-panel="m-alcance">
+  <h2 id="m-alcance">Qué dijo cada organismo</h2>
+  <p>Los organismos parten de los mismos estudios y difieren en dos puntos: a qué medicamentos aplica la advertencia y cuándo suspender.</p>
+  <div class="tabla-marco">
+  <table>
+    <caption>Tabla 2. Mapa de posturas</caption>
+    <thead><tr><th scope="col">Quién</th><th scope="col">Fecha</th><th scope="col">Alcance</th><th scope="col">Cuándo suspender</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">EMA</th><td>Junio de 2025</td><td>Semaglutida</td><td>Si el diagnóstico se confirma</td></tr>
+      <tr><th scope="row">OMS</th><td>Junio de 2025</td><td>Semaglutida</td><td>Si el diagnóstico se confirma</td></tr>
+      <tr><th scope="row">INVIMA</th><td>Julio de 2025</td><td>Semaglutida</td><td>Ante disminución súbita de la visión</td></tr>
+      <tr><th scope="row">FDA</th><td>Noviembre de 2026</td><td>Toda la clase</td><td>Considerar, según el beneficio</td></tr>
+      <tr><th scope="row">AAO y NANOS</th><td>Mayo y noviembre de 2026</td><td>Toda la clase</td><td>Decisión compartida</td></tr>
+      <tr><th scope="row">ACE</th><td>Por publicar</td><td>Los cinco medicamentos disponibles en Colombia</td><td>En el paciente con pérdida visual súbita: suspender hasta tener el diagnóstico. Si se confirma NAION: decisión compartida</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fuente-tabla">Fuentes: referencias 1 a 5 y 28. La postura de la ACE está en el <a href="#comunicado">comunicado</a>.</p>
+  <p><strong>Diferencia con el informe de INVIMA.</strong> Para semaglutida, el informe 147-2025 recomienda indagar antecedentes visuales y un control anual con optometría. La FDA no pide valoración ocular antes de formular, y AAO y NANOS no recomiendan tamizaje de rutina por este motivo (referencias 1, 4 y 5). La síntesis de este sitio sigue a estas últimas y mantiene los controles de retina propios de la diabetes.</p>
+  <p><strong>Antecedentes para endocrinólogos.</strong> La revisión del JCEM (referencia 25) resume las cohortes disponibles y concluye que el riesgo absoluto es bajo y debe ponerse frente al beneficio conocido. En Colombia, la revista de la ACE publicó en 2026 una revisión estructurada de reacciones adversas inusuales de esta clase que trata la NAION como hallazgo muy raro de causalidad no establecida (referencia 27); fue anterior a la advertencia de la FDA y no da conducta.</p>
+
+<h3 id="m-fda">La advertencia de la FDA, en detalle</h3>
   <p>La FDA ordenó un cambio de etiqueta para toda la clase. No retiró medicamentos, no restringió indicaciones y no afirmó causalidad. INVIMA no se ha pronunciado sobre esta advertencia; su único documento es un informe de 2025 que trata solo de semaglutida.</p>
 
   <div class="tabla-marco">
   <table>
-    <caption>Tabla 2. Lo que la advertencia de la FDA dice y lo que no dice</caption>
+    <caption>Tabla 3. Lo que la advertencia de la FDA dice y lo que no dice</caption>
     <thead><tr><th scope="col">Sí dice</th><th scope="col">No dice</th></tr></thead>
     <tbody>
       <tr><td>Hay un "posible aumento del riesgo" de un evento raro.</td><td>Que los GLP-1 causen NAION.</td></tr>
@@ -242,7 +274,7 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
 
   <div class="tabla-marco">
   <table>
-    <caption>Tabla 3. Medicamentos disponibles en Colombia</caption>
+    <caption>Tabla 4. Medicamentos disponibles en Colombia</caption>
     <thead><tr><th scope="col">Medicamento</th><th scope="col">Qué se ha estudiado sobre NAION</th><th scope="col">Pronunciamiento de INVIMA</th></tr></thead>
     <tbody>
       <tr><th scope="row">Semaglutida</th><td>Es la más estudiada, no la de mayor riesgo demostrado. Varias cohortes encuentran asociación y otras no; la causalidad no está establecida.</td><td>Sí, informe 147-2025</td></tr>
@@ -254,7 +286,10 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
   </table>
   </div>
   <p class="fuente-tabla">Fuentes: Fung 2025 y Wang 2025 (referencias 10 y 9); INVIMA (referencia 4). Ausencia de datos no es prueba de riesgo ni de seguridad.</p>
+  <p class="siguiente no-imprimir"><a href="#m-cifras">Siguiente: Cifras y denominador</a></p>
+  </div>
 
+  <div class="panel" data-panel="m-cifras">
   <h2 id="m-cifras">Las cifras y su denominador</h2>
   <p>Un riesgo relativo de 2 no dice nada hasta saber sobre cuántas personas y durante cuánto tiempo se calculó. El exceso de casos cambia más de diez veces según la población estudiada.</p>
 
@@ -279,7 +314,7 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
 
   <div class="tabla-marco">
   <table>
-    <caption>Tabla 4. El mismo hallazgo contado de tres formas (Suecia, primer año)</caption>
+    <caption>Tabla 5. El mismo hallazgo contado de tres formas (Suecia, primer año)</caption>
     <thead><tr><th scope="col">Forma de expresarlo</th><th scope="col">Cifra</th><th scope="col">Cómo suena</th></tr></thead>
     <tbody>
       <tr><th scope="row">Riesgo relativo</th><td>1,93 (IC 95 % 1,00 a 3,73)</td><td>"Casi el doble de riesgo"</td></tr>
@@ -320,7 +355,10 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
   </div>
   </div>
   </details>
+  <p class="siguiente no-imprimir"><a href="#m-causalidad">Siguiente: Evidencia</a></p>
+  </div>
 
+  <div class="panel" data-panel="m-causalidad">
   <h2 id="m-causalidad">Solidez de la evidencia</h2>
   <p>Los beneficios cardiovasculares y renales vienen de ensayos aleatorizados. La asociación con NAION se ha visto sobre todo en estudios observacionales: la mayoría apunta en la misma dirección, con una magnitud pequeña. Por eso la FDA habla de un "posible aumento del riesgo".</p>
   <details>
@@ -328,7 +366,7 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
     <div>
     <div class="tabla-marco">
     <table>
-      <caption>Tabla 5. Criterios de Bradford Hill</caption>
+      <caption>Tabla 6. Criterios de Bradford Hill</caption>
       <thead><tr><th scope="col">Criterio</th><th scope="col">Qué muestra la evidencia</th><th scope="col">Lectura</th></tr></thead>
       <tbody>
         <tr><th scope="row">Fuerza</th><td>Riesgos relativos entre 1,15 y 2,8 en estudios poblacionales; 4 a 7 solo en una clínica de remisión.</td><td>Débil a moderada</td></tr>
@@ -344,7 +382,7 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
     <p class="fuente-tabla">Fuentes: referencias 1, 6 a 14.</p>
     <div class="tabla-marco">
     <table>
-      <caption>Tabla 5b. Resultados por estudio observacional</caption>
+      <caption>Tabla 6b. Resultados por estudio observacional</caption>
       <thead><tr><th scope="col">Estudio</th><th scope="col">Población y comparación</th><th scope="col">Resultado</th></tr></thead>
       <tbody>
         <tr><th scope="row">Hathaway 2024</th><td>Una clínica de neurooftalmología en Boston; semaglutida frente a otros medicamentos</td><td>Diabetes: HR 4,28 (1,62 a 11,29). Obesidad: HR 7,64 (2,21 a 26,36). Población de remisión.</td></tr>
@@ -365,29 +403,12 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
     <p><strong>Reportes espontáneos.</strong> Un análisis de farmacovigilancia con datos de 180 países encontró una razón de disparidad de 9,84 (IC 95 % 4,25 a 22,81) para semaglutida frente a insulina. Esa cifra compara la frecuencia con que se reporta el evento entre medicamentos; no tiene denominador de personas tratadas y no mide riesgo (referencia 26).</p>
     </div>
   </details>
-
-  <h2 id="m-posturas">Posturas de cada organismo</h2>
-  <p>Los organismos parten de los mismos estudios y difieren en dos puntos: a qué medicamentos aplica la advertencia y cuándo suspender.</p>
-  <div class="tabla-marco">
-  <table>
-    <caption>Tabla 6. Mapa de posturas</caption>
-    <thead><tr><th scope="col">Quién</th><th scope="col">Fecha</th><th scope="col">Alcance</th><th scope="col">Cuándo suspender</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">EMA</th><td>Junio de 2025</td><td>Semaglutida</td><td>Si el diagnóstico se confirma</td></tr>
-      <tr><th scope="row">OMS</th><td>Junio de 2025</td><td>Semaglutida</td><td>Si el diagnóstico se confirma</td></tr>
-      <tr><th scope="row">INVIMA</th><td>Julio de 2025</td><td>Semaglutida</td><td>Ante disminución súbita de la visión</td></tr>
-      <tr><th scope="row">FDA</th><td>Noviembre de 2026</td><td>Toda la clase</td><td>Considerar, según el beneficio</td></tr>
-      <tr><th scope="row">AAO y NANOS</th><td>Mayo y noviembre de 2026</td><td>Toda la clase</td><td>Decisión compartida</td></tr>
-      <tr><th scope="row">ACE</th><td>Por publicar</td><td>Los cinco medicamentos disponibles en Colombia</td><td>En el paciente con pérdida visual súbita: suspender hasta tener el diagnóstico. Si se confirma NAION: decisión compartida</td></tr>
-    </tbody>
-  </table>
+  <p class="siguiente no-imprimir"><a href="#m-contexto">Siguiente: Beneficios y riesgos</a></p>
   </div>
-  <p class="fuente-tabla">Fuentes: referencias 1 a 5 y 28. La postura de la ACE está en el <a href="#comunicado">comunicado</a>.</p>
-  <p><strong>Diferencia con el informe de INVIMA.</strong> Para semaglutida, el informe 147-2025 recomienda indagar antecedentes visuales y un control anual con optometría. La FDA no pide valoración ocular antes de formular, y AAO y NANOS no recomiendan tamizaje de rutina por este motivo (referencias 1, 4 y 5). La síntesis de este sitio sigue a estas últimas y mantiene los controles de retina propios de la diabetes.</p>
-  <p><strong>Antecedentes para endocrinólogos.</strong> La revisión del JCEM (referencia 25) resume las cohortes disponibles y concluye que el riesgo absoluto es bajo y debe ponerse frente al beneficio conocido. En Colombia, la revista de la ACE publicó en 2026 una revisión estructurada de reacciones adversas inusuales de esta clase que trata la NAION como hallazgo muy raro de causalidad no establecida (referencia 27); fue anterior a la advertencia de la FDA y no da conducta.</p>
 
+  <div class="panel" data-panel="m-contexto">
   <h2 id="m-contexto">Beneficios y riesgos en la misma unidad</h2>
-  <p>Las tablas 7 y 8 muestran las cifras tal como las publica cada fuente. La Figura 3 las lleva a eventos por 10.000 personas en un año con una conversión ilustrativa: en personas de alto riesgo cardiovascular, la diferencia a favor es de decenas de eventos; la de NAION, de 1 a 3.</p>
+  <p>Las tablas 7 y 8 muestran los casos y las frecuencias tal como los publica cada fuente. La Figura 3 las lleva a eventos por 10.000 personas en un año con una conversión ilustrativa: en personas de alto riesgo cardiovascular, la diferencia a favor es de decenas de eventos; la de NAION, de 1 a 3.</p>
 
   <div class="portada">
     <div>
@@ -403,34 +424,36 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
     </figure>
   </div>
 
-  <div class="tabla-marco">
-  <table>
-    <caption>Tabla 7. Eventos cardiovasculares y renales por 10.000 personas-año, según la tasa que reporta cada ensayo</caption>
-    <thead><tr><th scope="col">Ensayo y medicamento</th><th scope="col">Población</th><th scope="col">Con GLP-1</th><th scope="col">Con placebo</th><th scope="col">Tipo de evidencia</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">SELECT, semaglutida 2,4 mg</th><td>Obesidad con enfermedad cardiovascular, sin diabetes</td><td>569 de 8.803 (6,5 %)*</td><td>701 de 8.801 (8,0 %)*</td><td>Ensayo aleatorizado</td></tr>
-      <tr><th scope="row">SUSTAIN-6, semaglutida</th><td>Diabetes tipo 2 de alto riesgo</td><td>324</td><td>444</td><td>Ensayo aleatorizado</td></tr>
-      <tr><th scope="row">LEADER, liraglutida</th><td>Diabetes tipo 2 de alto riesgo</td><td>340</td><td>390</td><td>Ensayo aleatorizado</td></tr>
-      <tr><th scope="row">REWIND, dulaglutida</th><td>Diabetes tipo 2, 50 años o más</td><td>240</td><td>270</td><td>Ensayo aleatorizado</td></tr>
-      <tr><th scope="row">FLOW, semaglutida (eventos renales mayores)</th><td>Diabetes tipo 2 con enfermedad renal crónica</td><td>580</td><td>750</td><td>Ensayo aleatorizado</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="fuente-tabla">Desenlace en los cuatro primeros: infarto, ACV o muerte cardiovascular; en FLOW, eventos renales mayores. Fuentes: referencias 20 a 24. Las cifras son las tasas por 100 personas-año que publica cada ensayo (SUSTAIN-6 3,24 y 4,44; LEADER 3,4 y 3,9; REWIND 2,4 y 2,7; FLOW 5,8 y 7,5), multiplicadas por 100 para expresarlas por 10.000. *SELECT no publica una tasa por persona-año: la cifra es la proporción acumulada con un seguimiento medio de 39,8 meses.</p>
+  <p class="definicion"><strong>Tres medidas distintas.</strong> <em>Casos</em>: cuántas personas tuvieron el evento. <em>Tasa</em>: casos divididos por el tiempo total de seguimiento (personas-año). <em>Riesgo acumulado</em>: proporción de personas que tuvo el evento en un plazo dado. Las tablas las muestran en columnas separadas.</p>
 
   <div class="tabla-marco">
   <table>
-    <caption>Tabla 8. NAION por 10.000 personas, con la medida y el horizonte que reporta cada fuente</caption>
-    <thead><tr><th scope="col">Fuente</th><th scope="col">Población</th><th scope="col">Con GLP-1</th><th scope="col">Comparador</th><th scope="col">Medida publicada</th><th scope="col">Tipo de evidencia</th></tr></thead>
+    <caption>Tabla 7. Eventos cardiovasculares y renales en los ensayos: casos y tasas</caption>
+    <thead><tr><th scope="col">Ensayo y medicamento</th><th scope="col">Población</th><th scope="col">Casos con GLP-1</th><th scope="col">Casos con placebo</th><th scope="col">Tasa con GLP-1, por 10.000 personas-año</th><th scope="col">Tasa con placebo, por 10.000 personas-año</th></tr></thead>
     <tbody>
-      <tr><th scope="row">FDA, 126 ensayos</th><td>Participantes de ensayos</td><td>0,64 (10 eventos)</td><td>0,38 (5 eventos, todos con placebo)</td><td>Tasa por personas-año (6,4 y 3,8 por 100.000)</td><td>Ensayos aleatorizados; 15 eventos</td></tr>
-      <tr><th scope="row">Ueda 2026</th><td>Suecia, diabetes tipo 2</td><td>4</td><td>2 (iSGLT-2)</td><td>Riesgo a 1 año (0,04 % y 0,02 %)</td><td>Cohorte observacional</td></tr>
-      <tr><th scope="row">Reynolds 2026</th><td>Estados Unidos, 18 a 65 años, diabetes tipo 2</td><td>8,5</td><td>5,5 (iSGLT-2)</td><td>Riesgo a 18 meses</td><td>Cohorte observacional</td></tr>
-      <tr><th scope="row">Choi 2026</th><td>Veteranos de Estados Unidos, 90 % hombres, edad media 65 años</td><td>39,07</td><td>29,33 (iSGLT-2)</td><td>Riesgo a 3 años</td><td>Cohorte observacional</td></tr>
+      <tr><th scope="row">SELECT, semaglutida 2,4 mg</th><td>Obesidad con enfermedad cardiovascular, sin diabetes</td><td>569 de 8.803 (6,5 %)</td><td>701 de 8.801 (8,0 %)</td><td>No publicada</td><td>No publicada</td></tr>
+      <tr><th scope="row">SUSTAIN-6, semaglutida</th><td>Diabetes tipo 2 de alto riesgo</td><td>108 de 1.648 (6,6 %)</td><td>146 de 1.649 (8,9 %)</td><td>324</td><td>444</td></tr>
+      <tr><th scope="row">LEADER, liraglutida</th><td>Diabetes tipo 2 de alto riesgo</td><td>608 de 4.668 (13,0 %)</td><td>694 de 4.672 (14,9 %)</td><td>340</td><td>390</td></tr>
+      <tr><th scope="row">REWIND, dulaglutida</th><td>Diabetes tipo 2, 50 años o más</td><td>594 (12,0 %)</td><td>663 (13,4 %)</td><td>240</td><td>270</td></tr>
+      <tr><th scope="row">FLOW, semaglutida (eventos renales mayores)</th><td>Diabetes tipo 2 con enfermedad renal crónica</td><td>331</td><td>410</td><td>580</td><td>750</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fuente-tabla">Fuentes: referencias 1, 12, 13 y 11. Las cifras son las que publica cada fuente, sin convertir. En el metaanálisis de la FDA hubo 15 eventos probables en 288.879 personas-año: 10 en 156.947 con agonistas GLP-1 y 5 en 131.932 con los comparadores; la FDA no publica razón de tasas ni intervalo de confianza. Solo la de la FDA es una tasa por persona-año; las otras tres son riesgos acumulados a plazos distintos (1 año, 18 meses y 3 años), de modo que no se pueden comparar entre filas. Ueda y Reynolds miden neuropatía óptica isquémica en general.</p>
+  <p class="fuente-tabla">Todos son ensayos aleatorizados. Desenlace en los cuatro primeros: infarto, ACV o muerte cardiovascular; en FLOW, eventos renales mayores. Los casos se acumularon durante todo el seguimiento de cada ensayo (media de 39,8 meses en SELECT; medianas de 2,1 años en SUSTAIN-6, 3,8 en LEADER, 5,4 en REWIND y 3,4 en FLOW), por eso los porcentajes no se comparan entre filas. Las tasas son las que publica cada ensayo por 100 personas-año (SUSTAIN-6 3,24 y 4,44; LEADER 3,4 y 3,9; REWIND 2,4 y 2,7; FLOW 5,8 y 7,5), multiplicadas por 100. SELECT no publica tasa por persona-año. Fuentes: referencias 20 a 24.</p>
+
+  <div class="tabla-marco">
+  <table>
+    <caption>Tabla 8. NAION: casos, frecuencia y tipo de medida en cada fuente</caption>
+    <thead><tr><th scope="col">Fuente</th><th scope="col">Población</th><th scope="col">Casos observados</th><th scope="col">Con GLP-1, por 10.000</th><th scope="col">Con comparador, por 10.000</th><th scope="col">Tipo de medida</th><th scope="col">Tipo de evidencia</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">FDA, 126 ensayos</th><td>Participantes de ensayos</td><td>10 con GLP-1 en 156.947 personas-año; 5 con comparadores en 131.932 (los 5, con placebo)</td><td>0,64</td><td>0,38</td><td>Tasa por 10.000 personas-año</td><td>Ensayos aleatorizados</td></tr>
+      <tr><th scope="row">Ueda 2026</th><td>Suecia, diabetes tipo 2</td><td>62 con GLP-1 y 64 con iSGLT-2 en todo el seguimiento</td><td>4</td><td>2</td><td>Riesgo acumulado a 1 año</td><td>Cohorte observacional</td></tr>
+      <tr><th scope="row">Reynolds 2026</th><td>Estados Unidos, 18 a 65 años, diabetes tipo 2</td><td>No disponibles en la fuente consultada</td><td>8,5</td><td>5,5</td><td>Riesgo acumulado a 18 meses</td><td>Cohorte observacional</td></tr>
+      <tr><th scope="row">Choi 2026</th><td>Veteranos de Estados Unidos, 90 % hombres, edad media 65 años</td><td>No publicados (análisis ponderado)</td><td>39,07</td><td>29,33</td><td>Riesgo acumulado a 3 años</td><td>Cohorte observacional</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fuente-tabla">Las frecuencias son las que publica cada fuente, sin convertir. Solo la de la FDA es una tasa; las otras tres son riesgos acumulados a plazos distintos, de modo que no se comparan entre filas. La FDA no publica razón de tasas ni intervalo de confianza para sus 15 eventos. En las tres cohortes el comparador son los iSGLT-2. Ueda y Reynolds miden neuropatía óptica isquémica en general. Fuentes: referencias 1, 12, 13 y 11.</p>
 
   <details>
     <summary>Comparación con riesgos de otros medicamentos</summary>
@@ -452,7 +475,9 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
     <p class="fuente-tabla">Fuentes: referencias 15 a 19 y 29. Los eventos no son equivalentes en gravedad y las poblaciones son distintas. La cifra de amiodarona sale de 0,3 % frente a 0,1 % con seguimiento medio de 688 días (HR 2,09; IC 95 % 1,13 a 3,85), llevada a un año por cálculo propio.</p>
     </div>
   </details>
+  </div>
 
+  <div class="panel" data-panel="m-referencias">
   <h2 id="m-referencias">Referencias</h2>
   <ol class="refs">
     <li>U.S. Food and Drug Administration. FDA requires safety labeling changes for glucagon-like peptide-1 receptor agonists (GLP-1 RAs) due to potential increased risk of NAION. Drug Safety Communication. 9 de noviembre de 2026. <a href="https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential">fda.gov</a></li>
@@ -486,6 +511,8 @@ dialog#puerta-medicos button.sec{background:#fff;color:var(--petroleo)}
     <li>Cheng HC, Yeh HJ, Huang N, Chou YJ, Yen MY, Wang AG. Amiodarone-associated optic neuropathy: a nationwide study. Ophthalmology. 2015;122(12):2553-2559. <a href="https://doi.org/10.1016/j.ophtha.2015.08.022">doi:10.1016/j.ophtha.2015.08.022</a></li>
 </ol>
   <p class="fuente-tabla">Los artículos se consultaron en PubMed y en las páginas de las revistas.</p>
+  </div>
+
 </section>
 
 <!-- ===================== PÚBLICO ===================== -->
@@ -743,6 +770,30 @@ document.querySelectorAll('.tabla-marco table').forEach(function(t){
   var hs=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim();});
   t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(c.tagName==='TD'&&hs[i]){c.setAttribute('data-rotulo',hs[i]);}});});
 });
+</script>
+<script>
+(function(){
+  var med=document.getElementById('medicos'); if(!med){return;}
+  var paneles=[].slice.call(med.querySelectorAll('.panel')), tabs=[].slice.call(med.querySelectorAll('.pestanas a'));
+  if(!paneles.length){return;}
+  function panelDe(id){var e=id&&document.getElementById(id); var p=e&&e.closest('.panel'); return p&&med.contains(p)?p:null;}
+  function abrir(p){
+    paneles.forEach(function(x){x.classList.toggle('abierto',x===p);});
+    tabs.forEach(function(a){ if(a.dataset.panel===p.dataset.panel){a.setAttribute('aria-current','true'); var ul=a.closest('ul'); if(ul){ul.scrollLeft=Math.max(0,a.offsetLeft-ul.offsetLeft-16);} } else {a.removeAttribute('aria-current');} });
+    window.dispatchEvent(new Event('resize'));
+  }
+  function segunHash(){
+    var id=location.hash.slice(1);
+    document.documentElement.classList.toggle('con-pestanas',id!=='todo');
+    var p=panelDe(id); if(p){abrir(p);} else if(!med.querySelector('.panel.abierto')){abrir(paneles[0]);}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a){return;}
+    var id=a.getAttribute('href').slice(1), p=panelDe(id); if(p){abrir(p); [120,450].forEach(function(ms){setTimeout(function(){var d=document.getElementById(id); if(d&&Math.abs(d.getBoundingClientRect().top-76)>8){d.scrollIntoView();}},ms);});}
+  },true);
+  window.addEventListener('hashchange',segunHash); window.addEventListener('popstate',segunHash);
+  segunHash();
+})();
 </script>
 </body>
 </html>
